@@ -7,11 +7,15 @@ WooCommerce shop. The repository holds only our own code, not WordPress itself.
 
 ## Deploy
 
-A push to `main` runs `.github/workflows/deploy.yml`, which replaces those two folders on the
-[test site](https://aniphelia.instawp.site), activates them, and checks that the live page serves the new commit.
-Edits made to these folders on the site itself are lost on the next deploy.
+A push to `main` runs `.github/workflows/release.yml`, which copies each folder to its own release branch.
+InstaWP Deployments then places each branch on the [test site](https://aniphelia.instawp.site):
 
-To deploy another branch: Actions, Deploy to test site, Run workflow.
+| Branch | Folder on the site |
+| --- | --- |
+| `release/theme` | `wp-content/themes/aniphelia` |
+| `release/plugin` | `wp-content/plugins/aniphelia-hub` |
 
-Repository secrets: `INSTAWP_HOST`, `INSTAWP_PORT`, `INSTAWP_USER`, `INSTAWP_PASSWORD`.
-Optional variable: `INSTAWP_PATH`, the WordPress folder, if it can't be found automatically.
+Never edit the release branches or the folders on the site by hand: the next deploy replaces them.
+
+The page source shows what is live, in the `aniphelia-theme-build` and `aniphelia-plugin-build` tags. Compare with
+`git rev-parse main:wp-content/themes/aniphelia` and `git rev-parse main:wp-content/plugins/aniphelia-hub`.

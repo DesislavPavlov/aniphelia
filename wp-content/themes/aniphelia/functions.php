@@ -29,3 +29,14 @@ add_action(
 		);
 	}
 );
+
+// bin/release.sh writes BUILD. This tag shows which version is live.
+add_action(
+	'wp_head',
+	static function (): void {
+		$file = __DIR__ . '/BUILD';
+		if ( is_readable( $file ) ) {
+			printf( "<meta name=\"aniphelia-theme-build\" content=\"%s\">\n", esc_attr( trim( (string) file_get_contents( $file ) ) ) );
+		}
+	}
+);

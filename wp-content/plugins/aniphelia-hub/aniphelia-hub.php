@@ -13,13 +13,13 @@
 
 defined( 'ABSPATH' ) || exit;
 
-// The deploy writes the commit id to BUILD, and checks for this tag afterwards.
+// bin/release.sh writes BUILD. This tag shows which version is live.
 add_action(
 	'wp_head',
 	static function (): void {
 		$file = __DIR__ . '/BUILD';
 		if ( is_readable( $file ) ) {
-			printf( "<meta name=\"aniphelia-build\" content=\"%s\">\n", esc_attr( trim( (string) file_get_contents( $file ) ) ) );
+			printf( "<meta name=\"aniphelia-plugin-build\" content=\"%s\">\n", esc_attr( trim( (string) file_get_contents( $file ) ) ) );
 		}
 	}
 );
