@@ -63,6 +63,8 @@
 .st__samples>div{display:flex;gap:10px;margin-top:10px}
 .st__samples button{width:64px;height:64px;padding:10px;border-radius:var(--r);background:#151924;border:1px solid var(--line);transition:transform .2s var(--slam),border-color .15s}
 .st__samples button:hover{border-color:var(--acc);transform:scale(1.06) rotate(-3deg)}
+.st__save{justify-self:center;min-height:44px;color:var(--text2);font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.st__save:hover{color:var(--acc)}
 .st__msg{font-size:14px;font-weight:500;color:var(--warn)}
 .st__msg.is-err{color:var(--err)}
 .st__fit{display:grid;gap:16px}

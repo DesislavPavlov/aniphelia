@@ -45,6 +45,9 @@ $ani_more = array(
 		</nav>
 		<nav aria-label="Aniphelia">
 			<p class="eyebrow">Aniphelia</p>
+			<?php foreach ( function_exists( 'ani_club_links' ) ? ani_club_links() : array() as $ani_url => $ani_label ) : ?>
+				<a class="ul" href="<?php echo esc_url( $ani_url ); ?>"><?php echo esc_html( $ani_label ); ?></a>
+			<?php endforeach; ?>
 			<?php foreach ( $ani_more as $ani_slug => $ani_label ) : ?>
 				<a class="ul" href="<?php echo esc_url( ani_page( $ani_slug ) ); ?>"><?php echo esc_html( $ani_label ); ?></a>
 			<?php endforeach; ?>

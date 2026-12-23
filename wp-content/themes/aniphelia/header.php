@@ -13,6 +13,7 @@ $ani_anime       = ani_terms( 'ani_anime' );
 $ani_collections = ani_terms( 'ani_collection' );
 $ani_account     = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'myaccount' ) : wp_login_url();
 $ani_cart_url    = function_exists( 'wc_get_cart_url' ) ? wc_get_cart_url() : '#';
+$ani_club        = function_exists( 'ani_club_links' ) ? ani_club_links() : array();
 ?>
 <!DOCTYPE html>
 <html <?php language_attributes(); ?> data-theme="lime">
@@ -40,6 +41,9 @@ $ani_cart_url    = function_exists( 'wc_get_cart_url' ) ? wc_get_cart_url() : '#
 				<a class="ul" href="<?php echo esc_url( get_term_link( $ani_term ) ); ?>"><?php echo esc_html( $ani_term->name ); ?></a>
 			<?php endforeach; ?>
 			<a class="ul nav__studio" href="<?php echo esc_url( ani_page( 'studio' ) ); ?>"><?php echo ani_icon( 'spark', 16 ); ?>Създай свой дизайн</a>
+			<?php foreach ( array_slice( $ani_club, 0, 1 ) as $ani_url => $ani_label ) : ?>
+				<a class="ul" href="<?php echo esc_url( $ani_url ); ?>"><?php echo esc_html( $ani_label ); ?></a>
+			<?php endforeach; ?>
 			<a class="ul" href="<?php echo esc_url( ani_page( 'za-nas' ) ); ?>">За нас</a>
 		</nav>
 		<div class="head__tools">
@@ -70,6 +74,12 @@ $ani_cart_url    = function_exists( 'wc_get_cart_url' ) ? wc_get_cart_url() : '#
 					<a class="ul" href="<?php echo esc_url( get_term_link( $ani_term ) ); ?>"><?php echo esc_html( $ani_term->name ); ?></a>
 				<?php endforeach; ?>
 				<a class="ul" href="<?php echo esc_url( ani_shop( array( 'orderby' => 'date' ) ) ); ?>">Най-нови</a>
+				<?php if ( $ani_club ) : ?>
+					<p class="eyebrow">Клуб</p>
+					<?php foreach ( $ani_club as $ani_url => $ani_label ) : ?>
+						<a class="ul" href="<?php echo esc_url( $ani_url ); ?>"><?php echo esc_html( $ani_label ); ?></a>
+					<?php endforeach; ?>
+				<?php endif; ?>
 				<p class="eyebrow">Помощ</p>
 				<a class="ul" href="<?php echo esc_url( ani_page( 'tablitsa-s-razmeri' ) ); ?>">Таблица с размери</a>
 				<a class="ul" href="<?php echo esc_url( ani_page( 'kak-pechatame' ) ); ?>">Как печатаме</a>
@@ -93,6 +103,9 @@ $ani_cart_url    = function_exists( 'wc_get_cart_url' ) ? wc_get_cart_url() : '#
 				<a class="level__big" href="<?php echo esc_url( get_term_link( $ani_term ) ); ?>"><?php echo esc_html( $ani_term->name ); ?></a>
 			<?php endforeach; ?>
 			<a class="level__big level__big--acc" href="<?php echo esc_url( ani_page( 'studio' ) ); ?>">Твой дизайн<?php echo ani_icon( 'spark' ); ?></a>
+			<?php foreach ( $ani_club as $ani_url => $ani_label ) : ?>
+				<a href="<?php echo esc_url( $ani_url ); ?>"><?php echo esc_html( $ani_label ); ?></a>
+			<?php endforeach; ?>
 			<a href="<?php echo esc_url( $ani_account ); ?>">Профил и поръчки</a>
 			<a href="<?php echo esc_url( ani_page( 'lyubimi' ) ); ?>">Любими</a>
 			<a href="<?php echo esc_url( ani_page( 'tablitsa-s-razmeri' ) ); ?>">Таблица с размери</a>

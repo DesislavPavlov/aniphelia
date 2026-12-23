@@ -13,6 +13,7 @@ require __DIR__ . '/inc/assets.php';
 if ( class_exists( 'WooCommerce' ) && function_exists( 'ani_active_filters' ) ) {
 	require __DIR__ . '/inc/shop.php';
 	require __DIR__ . '/inc/checkout.php';
+	require __DIR__ . '/inc/club.php';
 }
 
 add_action(
