@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Publishes one folder of the current commit as the root of its own release branch.
 # Usage: bin/release.sh <folder> <branch>
-# InstaWP can only place a whole branch in one folder, so the theme and plugin each need one.
+# The site checks out a whole branch in one folder, so the theme and plugin each need one.
 set -euo pipefail
 
 folder=$1
