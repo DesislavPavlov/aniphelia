@@ -62,7 +62,7 @@ while ( have_posts() ) :
 				<?php get_template_part( 'template-parts/buybox', null, array( 'product' => $product ) ); ?>
 				<?php do_action( 'woocommerce_single_product_summary' ); ?>
 				<?php if ( ani_is_customizable( $product ) ) : ?>
-					<a class="own" href="<?php echo esc_url( ani_page( 'studio' ) ); ?>"><?php echo ani_icon( 'spark', 28 ); ?><span><strong>Скоро: сложи свой дизайн</strong>Качваш PNG и виждаш дрехата в 3D.</span></a>
+					<a class="own" href="<?php echo esc_url( add_query_arg( 'dreha', $product->get_id(), ani_page( 'studio' ) ) ); ?>" data-own><?php echo ani_icon( 'spark', 28 ); ?><span><strong>Сложи свой дизайн</strong>Качваш PNG и виждаш дрехата в 3D.</span></a>
 				<?php endif; ?>
 				<div class="folds">
 					<details open name="info"><summary>Детайли</summary><div><?php echo wp_kses_post( wpautop( $product->get_description() ) ); ?><?php echo $ani_fit ? '<p>Кройка: ' . esc_html( $ani_fit ) . '</p>' : ''; ?></div></details>

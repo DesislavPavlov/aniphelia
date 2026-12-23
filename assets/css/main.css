@@ -456,3 +456,4 @@ html:has(dialog[open]){overflow:hidden;scrollbar-gutter:stable}
 @media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js [data-reveal]{opacity:1;transform:none}}
+.photo--design{object-fit:contain}

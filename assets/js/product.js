@@ -40,6 +40,12 @@
 				gallery.classList.add('is-swap');
 			}
 		}
+		const own = $('[data-own]');
+		if (own && detail.swatch) {
+			const url = new URL(own.href);
+			url.searchParams.set('cvyat', $('input', detail.swatch).value);
+			own.href = url;
+		}
 		$('.buybar__opt').textContent = [...form.querySelectorAll('.opt')].map((o) => $(':checked', o)?.dataset.label || 'избери размер').join(' · ');
 	};
 	form?.addEventListener('ani:pick', pick);
