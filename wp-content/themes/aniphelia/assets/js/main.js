@@ -338,4 +338,7 @@
 	$$('[data-reveal]').forEach((el) => watch.observe(el));
 
 	window.ANI.showFavs = showFavs;
+	// For the design studio.
+	window.ANI.cartCall = cartCall;
+	window.ANI.showAdded = (text) => { open('cart'); say(text); showCount(true); };
 })();

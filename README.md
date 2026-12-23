@@ -12,15 +12,28 @@ WooCommerce shop. The repository holds only our own code, not WordPress itself.
 - The theme holds everything visible: header with mega menu, home page, shop, product, cart drawer, cart and checkout.
   Colours are CSS variables at the top of `assets/css/main.css`, one block for each of the four themes.
 - Garments are drawn from `assets/sprite.svg` until a product gets a photo. The photo then replaces the drawing by itself.
-- Scripts are plain JavaScript without a build step.
+- Scripts are plain JavaScript without a build step. The one exception is the Three.js bundle, see `bin/studio/README.md`.
 
 Setup commands, run on the site with WP-CLI. All can be run again safely:
 
 | Command | What it does |
 | --- | --- |
 | `wp aniphelia setup` | Creates categories, anime, colours, sizes, pages and delivery. Shop settings are written only the first time; add `--reset-settings` to write them again. |
-| `wp aniphelia demo` | Adds 22 placeholder products (`DEMO-01` to `DEMO-22`) and shows the test shop notice. |
+| `wp aniphelia demo` | Adds 25 placeholder products (`DEMO-01` to `DEMO-25`) and shows the test shop notice. |
 | `wp aniphelia demo-remove` | Removes the placeholder products and the notice. Run it before real sales. |
+
+## Design studio
+
+The page `/studio/` shows a blank garment in 3D. The shopper uploads a PNG, places it and adds the garment to the cart.
+Browsers without WebGL get a flat drawing instead (`/studio/?2d` shows it).
+
+- A product appears in the studio when its `_ani_custom` field is `yes`. Its clothing category chooses the model.
+- Print prices and limits are in WooCommerce, Settings, Products, "Студио за дизайн". While the price of an area is empty
+  the studio says "предстои", and a print there can be ordered only while the test shop notice is on.
+- The server checks every upload and placement again. Files are stored outside the public folder, in
+  `private/aniphelia-art` next to `public_html`, or in the folder set by `ANI_ART_DIR`. Include it in backups.
+- Files that no order uses are deleted after 14 days. Files of an order are kept. The order screen has the original PNG,
+  its size and its place.
 
 ## Deploy
 

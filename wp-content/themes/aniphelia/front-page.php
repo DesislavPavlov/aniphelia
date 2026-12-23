@@ -118,7 +118,7 @@ $ani_side = array_values( array_udiff( $ani_new, $ani_slides, static fn ( $a, $b
 <section class="sec wrap" aria-labelledby="studio-h" data-reveal>
 	<div class="studio cut">
 		<div class="studio__text">
-			<p class="eyebrow">Aniphelia Studio · скоро</p>
+			<p class="eyebrow">Aniphelia Studio</p>
 			<h2 class="h1" id="studio-h">Твоят дизайн. Върху истинска дреха. <em>В 3D.</em></h2>
 			<ol class="steps">
 				<li><strong>Избери дреха</strong> модел, цвят, размер</li>
@@ -126,7 +126,7 @@ $ani_side = array_values( array_udiff( $ani_new, $ani_slides, static fn ( $a, $b
 				<li><strong>Нагласи в 3D</strong> върти, мести, увеличавай</li>
 				<li><strong>Поръчай</strong> и я облечи</li>
 			</ol>
-			<a class="btn btn--line" href="<?php echo esc_url( ani_page( 'studio' ) ); ?>">Виж какво предстои</a>
+			<a class="btn btn--big" href="<?php echo esc_url( ani_page( 'studio' ) ); ?>">Отвори студиото</a>
 		</div>
 		<div class="studio__art"><?php echo ani_garment( 'tee', 'blank', '#e9e7f2' ); ?></div>
 	</div>

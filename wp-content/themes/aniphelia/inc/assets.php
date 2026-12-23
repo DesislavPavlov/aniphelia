@@ -66,6 +66,10 @@ add_action(
 			$style( 'home', array( 'ani-main' ) );
 			$script( 'home', array( 'ani-main' ) );
 		}
+		if ( is_page( 'studio' ) && function_exists( 'ani_studio_products' ) ) {
+			$style( 'studio', array( 'ani-main' ) );
+			$script( 'studio', array( 'ani-main' ) );
+		}
 		if ( ani_is_woo_form_page() ) {
 			$style( 'forms', array( 'ani-main' ) );
 		}

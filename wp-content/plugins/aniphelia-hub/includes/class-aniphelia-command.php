@@ -359,14 +359,14 @@ class Aniphelia_Command {
 		$h = 'suitsharti';
 		$a = 'antsuzi';
 		return array(
-			array( 'Суитшърт Night Shift Oversized', $h, '', 'night-shift', 'oversized', 69, 'cheren ekryu indigo', 'moon', true, 1 ),
+			array( 'Суитшърт Night Shift Oversized', $h, '', 'night-shift', 'oversized', 69, 'cheren ekryu indigo', 'moon', false, 1 ),
 			array( 'Тениска Grand Compass', $t, 'one-piece', '', 'klasicheska', 34, 'indigo cheren ekryu', 'compass', false, 2 ),
 			array( 'Суитшърт Golden Menace', $h, 'jojo', '', 'oversized', 72, 'bordo cheren', 'menace', false, 3 ),
-			array( 'Тениска First Flame', $t, 'demon-slayer', '', 'oversized', 36, 'cheren ekryu', 'flame', true, 4 ),
+			array( 'Тениска First Flame', $t, 'demon-slayer', '', 'oversized', 36, 'cheren ekryu', 'flame', false, 4 ),
 			array( 'Блуза Crossed Steel', $b, 'attack-on-titan', '', 'klasicheska', 44, 'maslina cheren', 'blades', false, 5 ),
 			array( 'Анцуг Rogue Wave', $a, 'one-piece', '', 'klasicheska', 52, 'cheren indigo', 'wave', false, 6 ),
 			array( 'Тениска Kitsune Lantern', $t, '', '', 'klasicheska', 34, 'ekryu cheren indigo', 'lantern', false, 40 ),
-			array( 'Суитшърт Outer Wall', $h, 'attack-on-titan', '', 'oversized', 69, 'grafit maslina', 'wall', true, 41 ),
+			array( 'Суитшърт Outer Wall', $h, 'attack-on-titan', '', 'oversized', 69, 'grafit maslina', 'wall', false, 41 ),
 			array( 'Блуза Wisteria Night', $b, 'demon-slayer', '', 'klasicheska', 46, 'indigo cheren', 'blossom', false, 42 ),
 			array( 'Тениска Strike a Pose', $t, 'jojo', '', 'oversized', 36, 'ekryu bordo', 'star', false, 43 ),
 			array( 'Блуза Paper Moon', $b, '', 'night-shift', 'klasicheska', 44, 'indigo cheren', 'moon', false, 44 ),
@@ -376,11 +376,14 @@ class Aniphelia_Command {
 			array( 'Анцуг Petal Step', $a, 'demon-slayer', '', 'klasicheska', 52, 'grafit bordo', 'blossom', false, 48 ),
 			array( 'Блуза Loud Silence', $b, 'jojo', '', 'klasicheska', 44, 'cheren', 'star', false, 49 ),
 			array( 'Тениска Last Rampart', $t, 'attack-on-titan', '', 'klasicheska', 34, 'ekryu maslina', 'wall', false, 50 ),
-			array( 'Суитшърт Ember Walk', $h, 'demon-slayer', '', 'oversized', 72, 'cheren bordo', 'flame', true, 51 ),
+			array( 'Суитшърт Ember Walk', $h, 'demon-slayer', '', 'oversized', 72, 'cheren bordo', 'flame', false, 51 ),
 			array( 'Анцуг Diagonal', $a, 'jojo', '', 'klasicheska', 52, 'cheren indigo', 'menace', false, 52 ),
 			array( 'Блуза Storm Chart', $b, 'one-piece', '', 'klasicheska', 44, 'cheren ekryu', 'compass', false, 53 ),
 			array( 'Тениска Night Shift', $t, '', 'night-shift', 'oversized', 36, 'cheren grafit', 'moon', false, 54 ),
 			array( 'Анцуг Night Shift', $a, '', 'night-shift', 'klasicheska', 52, 'cheren', 'moon', false, 55 ),
+			array( 'Блуза Blank Canvas', $b, '', '', 'klasicheska', 39, 'ekryu cheren indigo grafit', 'blank', true, 56 ),
+			array( 'Суитшърт Blank Canvas', $h, '', '', 'oversized', 59, 'cheren ekryu indigo grafit', 'blank', true, 57 ),
+			array( 'Анцуг Blank Canvas', $a, '', '', 'klasicheska', 45, 'grafit cheren ekryu indigo', 'blank', true, 58 ),
 		);
 	}
 

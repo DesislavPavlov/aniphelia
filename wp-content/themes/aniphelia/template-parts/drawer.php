@@ -28,12 +28,16 @@ $ani_n    = $ani_cart ? $ani_cart->get_cart_contents_count() : 0;
 		$ani_max     = $ani_product->get_max_purchase_quantity();
 		$ani_parent  = $ani_product->is_type( 'variation' ) ? wc_get_product( $ani_product->get_parent_id() ) : $ani_product;
 		$ani_name    = $ani_parent->get_name();
+		$ani_link    = apply_filters( 'woocommerce_cart_item_permalink', $ani_product->get_permalink( $ani_item ), $ani_item, $ani_key );
 		?>
 		<li class="line" data-key="<?php echo esc_attr( $ani_key ); ?>" data-qty="<?php echo esc_attr( $ani_qty ); ?>">
-			<a class="line__img" href="<?php echo esc_url( $ani_product->get_permalink( $ani_item ) ); ?>" tabindex="-1" aria-hidden="true"><?php echo apply_filters( 'woocommerce_cart_item_thumbnail', $ani_product->get_image(), $ani_item, $ani_key ); ?></a>
+			<a class="line__img" href="<?php echo esc_url( $ani_link ); ?>" tabindex="-1" aria-hidden="true"><?php echo apply_filters( 'woocommerce_cart_item_thumbnail', $ani_product->get_image(), $ani_item, $ani_key ); ?></a>
 			<div class="line__info">
-				<a class="line__name" href="<?php echo esc_url( $ani_product->get_permalink( $ani_item ) ); ?>"><?php echo esc_html( $ani_name ); ?></a>
+				<a class="line__name" href="<?php echo esc_url( $ani_link ); ?>"><?php echo esc_html( $ani_name ); ?></a>
 				<span class="line__opt"><?php echo esc_html( $ani_product->is_type( 'variation' ) ? implode( ' · ', array_filter( array_map( static fn ( $tax ) => $ani_product->get_attribute( $tax ), array_keys( $ani_product->get_attributes() ) ) ) ) : '' ); ?></span>
+				<?php foreach ( isset( $ani_item['ani_design'] ) ? ani_studio_lines( $ani_item['ani_design'] ) : array() as $ani_what => $ani_size ) : ?>
+					<span class="line__opt"><?php echo esc_html( "$ani_what: $ani_size" ); ?></span>
+				<?php endforeach; ?>
 				<div class="line__row">
 					<div class="stepper" role="group" aria-label="<?php echo esc_attr( "Количество: $ani_name" ); ?>">
 						<button type="button" data-step="-1" aria-label="<?php echo 1 === $ani_qty ? 'Премахни' : 'Намали'; ?>">−</button>
