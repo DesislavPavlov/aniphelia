@@ -1,0 +1,10 @@
+{
+	"private": true,
+	"scripts": {
+		"build": "esbuild three.entry.js --bundle --minify --format=esm --target=es2020 --legal-comments=inline --outfile=../../wp-content/themes/aniphelia/assets/js/lib/three.js"
+	},
+	"devDependencies": {
+		"esbuild": "0.28.2",
+		"three": "0.188.0"
+	}
+}

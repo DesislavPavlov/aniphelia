@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Aniphelia Hub
  * Description: Custom shop features for Aniphelia.
- * Version: 0.2.0
+ * Version: 0.3.0
  * Requires at least: 7.0
  * Requires PHP: 8.2
  * Author: Aproxian Lab
@@ -17,6 +17,12 @@ require __DIR__ . '/includes/catalog.php';
 require __DIR__ . '/includes/filters.php';
 require __DIR__ . '/includes/search.php';
 require __DIR__ . '/includes/cart.php';
+require __DIR__ . '/includes/studio/garments.php';
+require __DIR__ . '/includes/studio/art.php';
+require __DIR__ . '/includes/studio/design.php';
+if ( is_admin() ) {
+	require __DIR__ . '/includes/studio/admin.php';
+}
 
 if ( defined( 'WP_CLI' ) && WP_CLI ) {
 	require __DIR__ . '/includes/class-aniphelia-command.php';

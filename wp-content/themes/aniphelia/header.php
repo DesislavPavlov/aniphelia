@@ -77,7 +77,7 @@ $ani_cart_url    = function_exists( 'wc_get_cart_url' ) ? wc_get_cart_url() : '#
 			</nav>
 			<a class="mega__studio cut" href="<?php echo esc_url( ani_page( 'studio' ) ); ?>">
 				<?php echo ani_garment( 'tee', 'blank', '#e9e7f2' ); ?>
-				<strong>Създай<br>свой дизайн</strong><span>Качи PNG и го виж в 3D. Очаквай скоро.</span>
+				<strong>Създай<br>свой дизайн</strong><span>Качи PNG и го виж в 3D.</span>
 			</a>
 		</div>
 	</div>

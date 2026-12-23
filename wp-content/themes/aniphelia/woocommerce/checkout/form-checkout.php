@@ -25,7 +25,7 @@ $ani_cart = WC()->cart;
 			<?php foreach ( $ani_cart->get_cart() as $ani_key => $ani_item ) : ?>
 				<li class="line">
 					<span class="line__img"><?php echo apply_filters( 'woocommerce_cart_item_thumbnail', $ani_item['data']->get_image(), $ani_item, $ani_key ); ?></span>
-					<div class="line__info"><span class="line__name"><?php echo esc_html( get_the_title( $ani_item['product_id'] ) ); ?></span><span class="line__opt"><?php echo esc_html( implode( ' · ', array_filter( array_map( static fn ( $tax ) => $ani_item['data']->get_attribute( $tax ), array_map( static fn ( $k ) => str_replace( 'attribute_', '', $k ), array_keys( $ani_item['variation'] ) ) ) ) ) ); ?> · <?php echo esc_html( $ani_item['quantity'] ); ?> бр.</span></div>
+					<div class="line__info"><span class="line__name"><?php echo esc_html( get_the_title( $ani_item['product_id'] ) ); ?></span><span class="line__opt"><?php echo esc_html( implode( ' · ', array_filter( array_map( static fn ( $tax ) => $ani_item['data']->get_attribute( $tax ), array_map( static fn ( $k ) => str_replace( 'attribute_', '', $k ), array_keys( $ani_item['variation'] ) ) ) ) ) ); ?> · <?php echo esc_html( $ani_item['quantity'] ); ?> бр.</span><?php foreach ( isset( $ani_item['ani_design'] ) ? ani_studio_lines( $ani_item['ani_design'] ) : array() as $ani_what => $ani_size ) : ?><span class="line__opt"><?php echo esc_html( "$ani_what: $ani_size" ); ?></span><?php endforeach; ?></div>
 					<strong class="line__sum"><?php echo $ani_cart->get_product_subtotal( $ani_item['data'], $ani_item['quantity'] ); ?></strong>
 				</li>
 			<?php endforeach; ?>
