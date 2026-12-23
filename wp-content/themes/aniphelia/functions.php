@@ -7,25 +7,26 @@
 
 defined( 'ABSPATH' ) || exit;
 
+require __DIR__ . '/inc/art.php';
+require __DIR__ . '/inc/nav.php';
+require __DIR__ . '/inc/assets.php';
+if ( class_exists( 'WooCommerce' ) && function_exists( 'ani_active_filters' ) ) {
+	require __DIR__ . '/inc/shop.php';
+	require __DIR__ . '/inc/checkout.php';
+}
+
 add_action(
 	'after_setup_theme',
 	static function (): void {
 		add_theme_support( 'title-tag' );
 		add_theme_support( 'post-thumbnails' );
 		add_theme_support( 'html5', array( 'search-form', 'gallery', 'caption', 'style', 'script' ) );
-		add_theme_support( 'woocommerce' );
-	}
-);
-
-add_action(
-	'wp_enqueue_scripts',
-	static function (): void {
-		// The file time changes on every deploy, so browsers never keep an old stylesheet.
-		wp_enqueue_style(
-			'aniphelia',
-			get_stylesheet_uri(),
-			array(),
-			(string) filemtime( get_stylesheet_directory() . '/style.css' )
+		add_theme_support(
+			'woocommerce',
+			array(
+				'thumbnail_image_width' => 600,
+				'single_image_width'    => 1000,
+			)
 		);
 	}
 );

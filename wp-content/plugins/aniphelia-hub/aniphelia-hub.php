@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Aniphelia Hub
  * Description: Custom shop features for Aniphelia.
- * Version: 0.1.0
+ * Version: 0.2.0
  * Requires at least: 7.0
  * Requires PHP: 8.2
  * Author: Aproxian Lab
@@ -12,6 +12,25 @@
  */
 
 defined( 'ABSPATH' ) || exit;
+
+require __DIR__ . '/includes/catalog.php';
+require __DIR__ . '/includes/filters.php';
+require __DIR__ . '/includes/search.php';
+require __DIR__ . '/includes/cart.php';
+
+if ( defined( 'WP_CLI' ) && WP_CLI ) {
+	require __DIR__ . '/includes/class-aniphelia-command.php';
+	WP_CLI::add_command( 'aniphelia', 'Aniphelia_Command' );
+}
+
+add_action(
+	'before_woocommerce_init',
+	static function (): void {
+		if ( class_exists( \Automattic\WooCommerce\Utilities\FeaturesUtil::class ) ) {
+			\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', __FILE__ );
+		}
+	}
+);
 
 // bin/release.sh writes BUILD. This tag shows which version is live.
 add_action(

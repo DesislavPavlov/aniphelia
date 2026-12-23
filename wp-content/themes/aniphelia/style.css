@@ -1,54 +1,9 @@
 /*
 Theme Name: Aniphelia
 Author: Aproxian Lab
-Description: Lightweight custom WooCommerce theme for Aniphelia.
-Version: 0.1.0
+Description: Lightweight custom WooCommerce theme for Aniphelia. The styles are in assets/css.
+Version: 0.2.0
 Requires at least: 7.0
 Requires PHP: 8.2
 Text Domain: aniphelia
 */
-
-:root {
-	--ink: #0b0d13;
-	--paper: #f4f5f7;
-	--accent: #b8ff2e;
-}
-
-* { box-sizing: border-box; }
-
-body {
-	margin: 0;
-	min-height: 100vh;
-	display: flex;
-	flex-direction: column;
-	background: var(--ink);
-	color: var(--paper);
-	font-family: system-ui, sans-serif;
-	line-height: 1.6;
-}
-
-a { color: var(--accent); }
-
-.site-header,
-.site-main,
-.site-footer {
-	width: 100%;
-	max-width: 72rem;
-	margin-inline: auto;
-	padding: 1.25rem;
-}
-
-.site-main { flex: 1; }
-
-.site-name {
-	color: var(--accent);
-	font-size: 1.25rem;
-	font-weight: 800;
-	text-decoration: none;
-}
-
-.intro h1 {
-	margin: 12vh 0 1rem;
-	font-size: clamp(2.25rem, 10vw, 5rem);
-	line-height: 1.05;
-}
