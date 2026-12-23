@@ -5,6 +5,23 @@ WooCommerce shop. The repository holds only our own code, not WordPress itself.
 - `wp-content/themes/aniphelia`: the custom theme
 - `wp-content/plugins/aniphelia-hub`: the custom plugin
 
+## How it is built
+
+- The plugin holds what must survive a change of theme: the anime and collection groups, shop filters, search, the
+  cart quantity call, and the setup commands.
+- The theme holds everything visible: header with mega menu, home page, shop, product, cart drawer, cart and checkout.
+  Colours are CSS variables at the top of `assets/css/main.css`, one block for each of the four themes.
+- Garments are drawn from `assets/sprite.svg` until a product gets a photo. The photo then replaces the drawing by itself.
+- Scripts are plain JavaScript without a build step.
+
+Setup commands, run on the site with WP-CLI. All can be run again safely:
+
+| Command | What it does |
+| --- | --- |
+| `wp aniphelia setup` | Creates categories, anime, colours, sizes, pages and delivery. Shop settings are written only the first time; add `--reset-settings` to write them again. |
+| `wp aniphelia demo` | Adds 22 placeholder products (`DEMO-01` to `DEMO-22`) and shows the test shop notice. |
+| `wp aniphelia demo-remove` | Removes the placeholder products and the notice. Run it before real sales. |
+
 ## Deploy
 
 A push to `main` runs `.github/workflows/release.yml`, which copies each folder to its own release branch.

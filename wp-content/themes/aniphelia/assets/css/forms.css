@@ -1,0 +1,131 @@
+/* Cart, checkout and account: WooCommerce's own markup in the shop's look. */
+.input-text,.select2-selection,.woocommerce select,.qty{width:100%;min-height:50px;background:var(--ink);border:1px solid var(--line);border-radius:var(--r);padding:0 14px}
+.input-text:focus,.qty:focus{border-color:var(--acc);outline:1px solid var(--acc)}
+textarea.input-text{min-height:90px;padding-block:12px}
+.form-row{display:grid;gap:6px;align-content:start}
+.form-row>label:not(.checkbox){font-size:14px;font-weight:600}
+.form-row .required{color:var(--acc2);text-decoration:none}
+.form-row .description{font-size:13px;color:var(--text2)}
+.form-row.is-hidden,#billing_country_field{display:none!important}
+.woocommerce-invalid .input-text{border-color:var(--err)}
+.checkout-inline-error-message{color:var(--err);font-size:13px;font-weight:600}
+.password-input{position:relative;display:block}
+.show-password-input{position:absolute;right:4px;top:3px;width:44px;height:44px;background:none}
+.show-password-input::before{content:"";display:block;width:18px;height:12px;margin:auto;border:2px solid var(--text2);border-radius:50%}
+.show-password-input.display-password::before{border-color:var(--acc);background:var(--acc)}
+.clear{display:none}
+.woocommerce input[type=checkbox],.woocommerce input[type=radio]{width:20px;height:20px;margin:0;flex:none;accent-color:var(--acc)}
+.shop_table{width:100%;border-collapse:collapse}
+.shop_table th{text-align:left;font-weight:600}
+.blockUI.blockOverlay{background:var(--ink)!important;opacity:.5!important}
+
+/* Cart */
+.woocommerce-cart .woocommerce{display:grid;gap:24px}
+.woocommerce-cart-form thead{display:none}
+.woocommerce-cart-form tbody{display:grid}
+.woocommerce-cart-form__cart-item{display:grid;grid-template-columns:92px 1fr auto;gap:2px 14px;padding:18px 0;border-bottom:1px solid var(--line);position:relative}
+.woocommerce-cart-form td{display:block;padding:0}
+.woocommerce-cart-form .product-thumbnail{grid-row:1/4}
+.product-thumbnail>a,.product-thumbnail{display:block}
+.product-thumbnail .garment,.product-thumbnail img{width:92px;height:112px;background:var(--card);border-radius:var(--r);padding:8px;object-fit:cover}
+.woocommerce-cart-form .product-name{grid-column:2/3;font-weight:700;line-height:1.3}
+.woocommerce-cart-form .product-name a{text-decoration:none!important}
+.woocommerce-cart-form dl.variation{display:flex;flex-wrap:wrap;gap:0 6px;margin:4px 0 0;font-size:14px;font-weight:400;color:var(--text2)}
+.woocommerce-cart-form dl.variation :is(dt,dd){margin:0}
+.woocommerce-cart-form .product-price{grid-column:2;color:var(--text2);font-size:14px}
+.woocommerce-cart-form .product-quantity{grid-column:2;margin-top:6px}
+.woocommerce-cart-form .product-subtotal{grid-column:3;grid-row:3;align-self:center;font-weight:700}
+.woocommerce-cart-form .product-remove{position:absolute;right:-8px;top:8px}
+.product-remove .remove{display:grid;place-items:center;width:44px;height:44px;font-size:24px;text-decoration:none!important;color:var(--text2)}
+.product-remove .remove:hover{color:var(--err)}
+.quantity{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:var(--r)}
+.quantity .qty{width:44px;min-height:44px;border:0;background:none;text-align:center;padding:0;appearance:textfield;font-weight:600}
+.quantity .qty::-webkit-inner-spin-button{appearance:none}
+.quantity button{width:42px;height:44px;font-size:18px}
+.woocommerce-cart-form .actions{padding:18px 0;display:grid;gap:12px}
+.coupon{display:flex;gap:8px}
+.coupon .input-text{min-width:0}
+.coupon .button,.checkout_coupon .button{background:none;color:var(--text);border-color:var(--line);white-space:nowrap}
+.js .woocommerce-cart-form [name=update_cart]{display:none}
+.cart_totals{background:var(--card);border-radius:14px;padding:22px 20px;display:grid;gap:14px}
+.cart_totals h2{font:700 18px/1.2 var(--f-display);text-transform:uppercase}
+.cart_totals tr{display:flex;justify-content:space-between;gap:16px;padding:9px 0;color:var(--text2)}
+.cart_totals .woocommerce-shipping-totals{display:grid;gap:8px}
+.cart_totals .order-total,.woocommerce-checkout-review-order-table .order-total{color:var(--text);font-size:20px;font-weight:700;border-top:1px solid var(--line);padding-top:14px}
+.checkout-button{width:100%;min-height:56px;font-size:17px;text-decoration:none!important}
+.woocommerce-shipping-methods{display:grid;gap:8px;color:var(--text)}
+.woocommerce-shipping-methods li{position:relative;display:flex;align-items:center;gap:12px;min-height:54px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:var(--ink)}
+.woocommerce-shipping-methods li:has(:checked),.wc_payment_method:has(:checked){border-color:var(--acc)}
+.woocommerce-shipping-methods label{flex:1;cursor:pointer;font-weight:600;font-size:15px}
+.woocommerce-shipping-methods label::after{content:"";position:absolute;inset:0}
+.woocommerce-shipping-destination,.woocommerce-shipping-calculator{font-size:14px;color:var(--text2);margin-top:8px}
+.cart-empty{justify-content:center;border:0;font:700 20px/1.2 var(--f-display);text-transform:uppercase}
+.return-to-shop{text-align:center}
+@media(min-width:1000px){
+	.woocommerce-cart .woocommerce{grid-template-columns:minmax(0,1fr) 400px;gap:48px;align-items:start}
+	.woocommerce-cart .woocommerce>:is(.woocommerce-notices-wrapper,.cart-empty,.return-to-shop,.wc-empty-cart-message){grid-column:1/-1}
+	.cart-collaterals{position:sticky;top:calc(var(--head) + 16px)}
+	.woocommerce-cart-form .actions{grid-template-columns:minmax(0,420px)}
+}
+
+/* Checkout */
+.woocommerce-form-login-toggle .woocommerce-info,.woocommerce-form-coupon-toggle .woocommerce-info{border:0;padding:0;margin:0 0 16px;color:var(--text2);font-weight:400;display:block}
+.showlogin,.showcoupon{color:var(--acc)}
+.co{display:grid;gap:18px;margin-top:4px}
+.co__main{display:grid;gap:18px;min-width:0}
+.co__box{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--bg2);padding:20px 16px;min-width:0}
+.co__box h3{font-size:14px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px}
+.woocommerce-billing-fields__field-wrapper,.woocommerce-additional-fields__field-wrapper{display:grid;gap:14px}
+.woocommerce-account-fields,.woocommerce-shipping-fields,.woocommerce-additional-fields{margin-top:14px}
+.woocommerce-additional-fields>h3{display:none}
+.create-account .checkbox,.woocommerce-terms-and-conditions-wrapper .checkbox,.woocommerce-form-login__rememberme{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14.5px}
+.shipping-options,.shipping-options tbody,.shipping-options tr,.shipping-options td{display:block;padding:0}
+.shipping-options th{display:none}
+.co .woocommerce-shipping-destination{display:none}
+.wc_payment_methods{display:grid;gap:8px}
+.wc_payment_method{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--ink)}
+.wc_payment_method label{font-weight:600;cursor:pointer}
+.wc_payment_method .payment_box{grid-column:2;font-size:14px;color:var(--text2)}
+.place-order{margin-top:18px;gap:16px}
+.woocommerce-terms-and-conditions-wrapper{display:grid;gap:12px;font-size:14px;color:var(--text2)}
+#place_order{width:100%;min-height:58px;font-size:17px}
+.summary{background:var(--card);border-radius:14px;padding:0 16px}
+.summary summary{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:58px;cursor:pointer;font-weight:600;list-style:none}
+.summary summary::-webkit-details-marker{display:none}
+.summary__total{font-size:18px}
+.lines--small{padding:0}
+.lines--small .line{padding:12px 0;align-items:center}
+.lines--small .line__img{width:56px;height:68px;padding:4px;background:var(--ink)}
+.woocommerce-checkout-review-order-table{margin:8px 0 14px}
+.woocommerce-checkout-review-order-table tr{display:flex;justify-content:space-between;padding:7px 0;color:var(--text2)}
+.woocommerce-checkout-review-order-table .order-total th{font-weight:700}
+.checkout_coupon{display:grid;gap:10px;margin-bottom:14px}
+@media(min-width:700px){.woocommerce-billing-fields__field-wrapper{grid-template-columns:1fr 1fr}.form-row-wide{grid-column:1/-1}.co__box{padding:24px}}
+@media(min-width:1000px){.co{grid-template-columns:minmax(0,1fr) 400px;gap:40px;align-items:start}.co__main{grid-column:1;grid-row:1}.co__summary{grid-column:2;position:sticky;top:calc(var(--head) + 16px);padding:8px 24px 12px}.co__summary summary{pointer-events:none}}
+
+/* Thank you and account */
+.woocommerce-thankyou-order-received{font:800 clamp(24px,4vw,40px)/1.1 var(--f-display);text-transform:uppercase;color:var(--acc);animation:slam .5s var(--slam) both}
+@keyframes slam{from{opacity:0;transform:scale(1.4) rotate(3deg)}}
+.woocommerce-order,.woocommerce-MyAccount-content{display:grid;gap:22px;min-width:0}
+.woocommerce-order-overview{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;background:var(--card);border-radius:var(--r-lg);padding:20px}
+.woocommerce-order-overview li{font-size:13px;color:var(--text2)}
+.woocommerce-order-overview strong{display:block;font-size:16px;color:var(--text);overflow-wrap:anywhere}
+.woocommerce-order h2,.woocommerce-MyAccount-content h2,.woocommerce-MyAccount-content h3,.woocommerce-account .u-columns h2{font:700 18px/1.2 var(--f-display);text-transform:uppercase;margin-bottom:12px}
+.order_details th,.order_details td,.my_account_orders th,.my_account_orders td{padding:12px 6px;border-bottom:1px solid var(--line);text-align:left}
+.order_details td:last-child{text-align:right;white-space:nowrap}
+.wc-item-meta{font-size:14px;color:var(--text2)}
+.wc-item-meta li{display:flex;gap:6px}
+.woocommerce-customer-details address{font-style:normal;border:1px solid var(--line);border-radius:var(--r-lg);padding:18px}
+.woocommerce-account .woocommerce{display:grid;gap:24px}
+.u-columns{display:grid;gap:24px;grid-column:1/-1}
+.woocommerce-form,.woocommerce-EditAccountForm,.woocommerce-address-fields,.woocommerce-ResetPassword,.track_order{display:grid;gap:14px;max-width:560px}
+.woocommerce-form-login[style*="none"]{display:none}
+.woocommerce-MyAccount-navigation ul{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.woocommerce-MyAccount-navigation a{display:block;padding:10px 16px;border:1px solid var(--line);border-radius:999px;white-space:nowrap;text-decoration:none!important;font-size:14px;font-weight:500}
+.woocommerce-MyAccount-navigation .is-active a{background:var(--text);color:var(--ink);border-color:var(--text)}
+@media(min-width:900px){.u-columns{grid-template-columns:1fr 1fr;gap:48px}.woocommerce-account.logged-in .woocommerce{grid-template-columns:220px 1fr;gap:48px;align-items:start}.woocommerce-MyAccount-navigation ul{flex-direction:column}.woocommerce-MyAccount-navigation a{border-radius:var(--r)}}
+@media(max-width:700px){.my_account_orders thead{display:none}.my_account_orders :is(tbody,tr,td,th){display:block}.my_account_orders tr{padding:14px 0;border-bottom:1px solid var(--line)}.my_account_orders :is(td,th){border:0;padding:3px 0}.my_account_orders td::before{content:attr(data-title) ": ";color:var(--text2)}}
+
+/* The address script puts its own width classes on some fields, so the pairs are set by field. */
+.co .woocommerce-billing-fields__field-wrapper>.form-row{grid-column:auto}
+.co .woocommerce-billing-fields__field-wrapper>#billing_address_1_field{grid-column:1/-1}
