@@ -18,7 +18,7 @@ $ani_cart = WC()->cart;
 			<tr class="cart-discount"><th scope="row"><?php wc_cart_totals_coupon_label( $ani_coupon ); ?></th><td><?php wc_cart_totals_coupon_html( $ani_coupon ); ?></td></tr>
 		<?php endforeach; ?>
 		<?php if ( $ani_cart->needs_shipping() && $ani_cart->show_shipping() ) : ?>
-			<tr><th scope="row">Доставка</th><td><?php echo $ani_cart->get_shipping_total() > 0 ? $ani_cart->get_cart_shipping_total() : 'предстои'; ?></td></tr>
+			<tr><th scope="row">Доставка</th><td><?php echo $ani_cart->get_shipping_total() > 0 ? $ani_cart->get_cart_shipping_total() : ( ani_free_shipping() ? 'безплатна' : 'предстои' ); ?></td></tr>
 		<?php endif; ?>
 		<?php foreach ( $ani_cart->get_fees() as $ani_fee ) : ?>
 			<tr class="fee"><th scope="row"><?php echo esc_html( $ani_fee->name ); ?></th><td><?php wc_cart_totals_fee_html( $ani_fee ); ?></td></tr>

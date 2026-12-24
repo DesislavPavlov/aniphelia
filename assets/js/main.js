@@ -12,6 +12,10 @@
 	const showTheme = () => $$('[data-set-theme]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.setTheme === root.dataset.theme));
 	showTheme();
 
+	/* Invitation from a friend, kept for 30 days until the visitor makes a profile */
+	const invite = new URLSearchParams(location.search).get('pokana');
+	if (/^[a-z0-9]{8}$/.test(invite || '')) document.cookie = `ani_pokana=${invite};path=/;max-age=2592000;samesite=lax${location.protocol === 'https:' ? ';secure' : ''}`;
+
 	/* Windows */
 	const open = (id) => {
 		const d = document.getElementById(id);

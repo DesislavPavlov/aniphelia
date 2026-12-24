@@ -387,6 +387,31 @@
 		else if (d.do === 'max' && art()) { art().w = 999; settle(now.area); showFit(); save(); }
 	});
 
+	/* Saving to the profile */
+	$('[data-save]')?.addEventListener('click', async (e) => {
+		const msg = $('[data-msg]');
+		const button = e.currentTarget;
+		const used = Object.entries(now.areas);
+		say(msg, '');
+		if (!used.length) { tab('art'); say(msg, 'Първо качи дизайн.', true); return; }
+		if (DATA.save.login) { save(); location.href = DATA.save.login; return; }
+		button.disabled = true;
+		try {
+			if (!(await Promise.all(used.map(([, a]) => a.sent))).every(Boolean)) throw new Error('upload');
+			const areas = {};
+			for (const [id, a] of used) areas[id] = { token: a.token, x: a.x, y: a.y, w: a.w, rot: a.rot, preview: viewer.snapshot(def(id).yaw * rad) };
+			const body = new URLSearchParams({ nonce: DATA.save.nonce, design: JSON.stringify({ product: now.product.id, color: now.color, areas }) });
+			const json = await (await fetch(`${ANI.ajax}ani_design_save`, { method: 'POST', body, credentials: 'same-origin' })).json();
+			if (json.error) { say(msg, json.error, true); return; }
+			button.textContent = json.text;
+			setTimeout(() => { button.textContent = 'Запази дизайна в профила си'; }, 4000);
+		} catch {
+			say(msg, 'Дизайнът не се запази. Провери връзката и опитай пак.', true);
+		} finally {
+			button.disabled = false;
+		}
+	});
+
 	/* A PNG can be dropped anywhere on the picture */
 	const stage = $('.st__stage');
 	const drop = $('.st__drop');
@@ -454,9 +479,10 @@
 	const start = async () => {
 		const query = new URLSearchParams(location.search);
 		let from = saved();
-		if (query.get('red')) {
+		if (query.get('red') || query.get('dizain')) {
 			try {
-				const item = await (await fetch(`${ANI.ajax}ani_studio_item&key=${encodeURIComponent(query.get('red'))}`, { credentials: 'same-origin' })).json();
+				const call = query.get('red') ? `ani_studio_item&key=${encodeURIComponent(query.get('red'))}` : `ani_design_get&id=${encodeURIComponent(query.get('dizain'))}`;
+				const item = await (await fetch(ANI.ajax + call, { credentials: 'same-origin' })).json();
 				if (item.error) say($('[data-msg]'), item.error, true);
 				else {
 					from = { product: item.product, color: item.attrs.pa_color, size: item.attrs.pa_size, areas: item.areas };
