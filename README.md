@@ -35,6 +35,26 @@ Browsers without WebGL get a flat drawing instead (`/studio/?2d` shows it).
 - Files that no order uses are deleted after 14 days. Files of an order are kept. The order screen has the original PNG,
   its size and its place.
 
+## Club: points, forum, designs, Discord
+
+One shop account carries points, rank, forum posts, saved designs and the Discord profile. The code is in
+`aniphelia-hub/includes/club/`, the pages in the theme's `community/` folder and the forum templates.
+
+- Everything is off after a deploy. Each part is switched on its own in wp-admin, "Клуб", "Включване": off, only for the
+  team, or for everyone. A part that is off has no links, pages or styles in the shop.
+- Points, limits, ranks and the poll are changed in the other tabs of "Клуб". The defaults are in `settings.php`.
+- Points live in the `ani_points` table as rows, never as a stored total. `ani_points_set()` is the only way to write one:
+  it brings the sum for one reason, such as an order, to a target, so that running it twice or refunding is safe.
+- The forum is our own: topics are the `ani_topic` post type, replies are comments. Moderators use the usual WordPress
+  screens. The role "Модератор" can do only that.
+- Emails need a working mail service on the site. Points do not expire while the warning email cannot be sent.
+
+Discord needs no bot process or extra hosting. Discord calls the site for commands (`/wp-json/aniphelia/v1/discord`, each
+call is checked by its signature), and the site calls Discord for roles, news and message counts through WP-Cron.
+The setup steps and the button that creates the roles, channels and commands are in "Клуб", "Discord". The keys can be
+set there or in `wp-config.php`, which wins: `ANI_DISCORD_GUILD_ID`, `ANI_DISCORD_APP_ID`, `ANI_DISCORD_PUBLIC_KEY`,
+`ANI_DISCORD_CLIENT_SECRET`, `ANI_DISCORD_BOT_TOKEN`. Never commit them.
+
 ## Deploy
 
 A push to `main` runs `.github/workflows/release.yml`, which copies each folder to its own release branch.

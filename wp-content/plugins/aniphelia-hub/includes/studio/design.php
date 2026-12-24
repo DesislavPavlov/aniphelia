@@ -102,7 +102,7 @@ add_action(
 
 		$cart = WC()->cart;
 		$old  = is_string( $in['replace'] ?? null ) ? $cart->get_cart_item( sanitize_key( $in['replace'] ) ) : array();
-		$old  = isset( $old['ani_design'] ) ? $old : array();
+		$old  = isset( $old['ani_design'] ) && ! isset( $old['ani_design_id'] ) ? $old : array();
 		if ( $old ) {
 			$cart->remove_cart_item( $old['key'] );
 		}
@@ -129,28 +129,39 @@ add_action(
 		if ( ! isset( $item['ani_design'] ) ) {
 			wp_send_json( array( 'error' => 'Тази дреха вече не е в количката.' ) );
 		}
+		// A design bought from the gallery is not opened for editing: that would give away the author's original file.
+		if ( isset( $item['ani_design_id'] ) ) {
+			wp_send_json( array( 'error' => 'Дизайнът е на друг автор и не може да се променя.' ) );
+		}
 		wp_send_json(
 			array(
 				'key'     => $item['key'],
 				'product' => $item['product_id'],
 				'attrs'   => $item['data']->get_attributes(),
-				'areas'   => array_map(
-					static fn ( array $a ): array => array(
-						'token'  => $a['token'],
-						'name'   => $a['name'],
-						'width'  => $a['px'][0],
-						'height' => $a['px'][1],
-						'x'      => $a['x'],
-						'y'      => $a['y'],
-						'w'      => $a['w'],
-						'rot'    => $a['rot'],
-					),
-					$item['ani_design']['areas']
-				),
+				'areas'   => ani_studio_open( $item['ani_design'] ),
 			)
 		);
 	}
 );
+
+/**
+ * Print areas of a design for the studio page.
+ */
+function ani_studio_open( array $design ): array {
+	return array_map(
+		static fn ( array $a ): array => array(
+			'token'  => $a['token'],
+			'name'   => $a['name'],
+			'width'  => $a['px'][0],
+			'height' => $a['px'][1],
+			'x'      => $a['x'],
+			'y'      => $a['y'],
+			'w'      => $a['w'],
+			'rot'    => $a['rot'],
+		),
+		$design['areas']
+	);
+}
 
 function ani_studio_edit_url( string $key ): string {
 	return add_query_arg( 'red', $key, home_url( '/studio/' ) );

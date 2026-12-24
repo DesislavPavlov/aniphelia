@@ -85,7 +85,7 @@ em{font-style:normal;color:var(--acc)}
 .bag__n,.badge{min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--acc);color:var(--on-acc);font-size:11px;font-weight:700;line-height:18px;text-align:center}
 .bag .bag__n,.badge{position:absolute;right:2px;top:4px}
 .bag.is-bump .bag__n{animation:bump .4s var(--slam)}
-.themes{display:flex;gap:4px}
+.themes{display:flex;align-items:center;gap:4px}
 .themes button{padding:4px;border-radius:999px;border:2px solid transparent}
 .themes button[aria-pressed=true]{border-color:var(--text)}
 .swatch{display:block;width:26px;height:26px;border-radius:50%;box-shadow:0 0 0 1px var(--ring)}
@@ -431,7 +431,7 @@ html:has(dialog[open]){overflow:hidden;scrollbar-gutter:stable}
 /* Footer */
 .foot{margin-top:56px;border-top:1px solid var(--line);background:var(--bg2)}
 .foot__in{display:grid;grid-template-columns:1fr 1fr;gap:32px 20px;padding-block:40px 28px}
-.foot__brand{grid-column:1/-1;display:grid;gap:14px;justify-items:start;color:var(--text2);max-width:400px}
+.foot__brand{grid-column:1/-1;display:grid;align-content:start;gap:14px;justify-items:start;color:var(--text2);max-width:400px}
 .foot__logo{font:800 26px/1 var(--f-display);letter-spacing:.05em;color:var(--text)}
 .foot nav{display:flex;flex-direction:column;align-items:flex-start;gap:4px;color:var(--text2)}
 .foot nav a{padding:7px 0}

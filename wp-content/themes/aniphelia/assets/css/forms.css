@@ -106,7 +106,7 @@ textarea.input-text{min-height:90px;padding-block:12px}
 /* Thank you and account */
 .woocommerce-thankyou-order-received{font:800 clamp(24px,4vw,40px)/1.1 var(--f-display);text-transform:uppercase;color:var(--acc);animation:slam .5s var(--slam) both}
 @keyframes slam{from{opacity:0;transform:scale(1.4) rotate(3deg)}}
-.woocommerce-order,.woocommerce-MyAccount-content{display:grid;gap:22px;min-width:0}
+.woocommerce-order,.woocommerce-MyAccount-content{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;min-width:0}
 .woocommerce-order-overview{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;background:var(--card);border-radius:var(--r-lg);padding:20px}
 .woocommerce-order-overview li{font-size:13px;color:var(--text2)}
 .woocommerce-order-overview strong{display:block;font-size:16px;color:var(--text);overflow-wrap:anywhere}
@@ -116,14 +116,14 @@ textarea.input-text{min-height:90px;padding-block:12px}
 .wc-item-meta{font-size:14px;color:var(--text2)}
 .wc-item-meta li{display:flex;gap:6px}
 .woocommerce-customer-details address{font-style:normal;border:1px solid var(--line);border-radius:var(--r-lg);padding:18px}
-.woocommerce-account .woocommerce{display:grid;gap:24px}
+.woocommerce-account .woocommerce{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
 .u-columns{display:grid;gap:24px;grid-column:1/-1}
 .woocommerce-form,.woocommerce-EditAccountForm,.woocommerce-address-fields,.woocommerce-ResetPassword,.track_order{display:grid;gap:14px;max-width:560px}
 .woocommerce-form-login[style*="none"]{display:none}
 .woocommerce-MyAccount-navigation ul{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
 .woocommerce-MyAccount-navigation a{display:block;padding:10px 16px;border:1px solid var(--line);border-radius:999px;white-space:nowrap;text-decoration:none!important;font-size:14px;font-weight:500}
 .woocommerce-MyAccount-navigation .is-active a{background:var(--text);color:var(--ink);border-color:var(--text)}
-@media(min-width:900px){.u-columns{grid-template-columns:1fr 1fr;gap:48px}.woocommerce-account.logged-in .woocommerce{grid-template-columns:220px 1fr;gap:48px;align-items:start}.woocommerce-MyAccount-navigation ul{flex-direction:column}.woocommerce-MyAccount-navigation a{border-radius:var(--r)}}
+@media(min-width:900px){.u-columns{grid-template-columns:1fr 1fr;gap:48px}.woocommerce-account.logged-in .woocommerce{grid-template-columns:220px minmax(0,1fr);gap:48px;align-items:start}.woocommerce-MyAccount-navigation ul{flex-direction:column}.woocommerce-MyAccount-navigation a{border-radius:var(--r)}}
 @media(max-width:700px){.my_account_orders thead{display:none}.my_account_orders :is(tbody,tr,td,th){display:block}.my_account_orders tr{padding:14px 0;border-bottom:1px solid var(--line)}.my_account_orders :is(td,th){border:0;padding:3px 0}.my_account_orders td::before{content:attr(data-title) ": ";color:var(--text2)}}
 
 /* The address script puts its own width classes on some fields, so the pairs are set by field. */

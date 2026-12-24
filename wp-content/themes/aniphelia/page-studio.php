@@ -86,6 +86,10 @@ foreach ( array(
 	);
 }
 
+if ( function_exists( 'ani_live' ) && ani_live( 'designs' ) ) {
+	$ani_data['save'] = is_user_logged_in() ? array( 'nonce' => wp_create_nonce( 'ani_design' ) ) : array( 'login' => wc_get_page_permalink( 'myaccount' ) );
+}
+
 get_header();
 ?>
 <?php if ( ! $ani_data['products'] ) : ?>
@@ -201,6 +205,7 @@ get_header();
 				<p><span data-total-label></span><strong data-total></strong></p>
 				<button type="submit" class="btn btn--big">Добави в количката</button>
 			</div>
+			<?php if ( ! empty( $ani_data['save'] ) ) : ?><button type="button" class="st__save" data-save>Запази дизайна в профила си</button><?php endif; ?>
 		</footer>
 		<p class="st__legal">С добавянето потвърждаваш, че дизайнът е твой или имаш право да го печаташ. Цветовете на екрана може леко да се различават от печата.</p>
 	</form>
